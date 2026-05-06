@@ -133,7 +133,7 @@ async function main(): Promise<void> {
     process.exit(1);
   }
 
-  const phraseRows = xlsx.utils.sheet_to_json<Record<string, unknown>>(phraseSheet, { defval: '' });
+  const phraseRows = xlsx.utils.sheet_to_json<Record<string, unknown>>(phraseSheet, { defval: '', range: 1 });
   const triggerRows = triggerSheet
     ? xlsx.utils.sheet_to_json<Record<string, unknown>>(triggerSheet, { defval: '' })
     : [];
@@ -180,7 +180,7 @@ async function main(): Promise<void> {
     const idCol = findCol(row, 'Phrase ID', 'ID', 'phrase_id');
     const catCol = findCol(row, 'Category', 'category');
     const titleCol = findCol(row, 'Title', 'Name', 'title', 'name');
-    const bodyCol = findCol(row, 'Phrase Text', 'Body', 'Content', 'body_markdown', 'Phrase Body', 'Text');
+    const bodyCol = findCol(row, 'SmartPhrase Text', 'Phrase Text', 'Body', 'Content', 'body_markdown', 'Phrase Body', 'Text');
     const productCol = findCol(row, 'Product', 'Product Name', 'product');
 
     const rawId = cellStr(row, idCol);
