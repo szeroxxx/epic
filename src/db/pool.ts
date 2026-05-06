@@ -2,12 +2,15 @@ import { Pool } from 'pg';
 import { config } from '../config/index.js';
 import { logger } from '../lib/logger.js';
 
+const dbUrl = new URL(config.DATABASE_URL);
+dbUrl.searchParams.delete('sslmode');
+
 export const pool = new Pool({
-  connectionString: config.DATABASE_URL,
+  connectionString: dbUrl.toString(),
   max: 10,
   idleTimeoutMillis: 30_000,
   connectionTimeoutMillis: 5_000,
-    ssl: {
+  ssl: {
     rejectUnauthorized: false,
   },
 });
