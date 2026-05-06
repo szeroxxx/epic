@@ -55,8 +55,18 @@ function getJwks(): ReturnType<typeof createRemoteJWKSet> {
 
 /** Express middleware. Validates Epic-signed RS384 JWT on every CDS hook request. */
 export function validateEpicJwt(req: Request, res: Response, next: NextFunction): void {
+  const cfg = loadEpicConfig();
+  if (cfg.EPIC_DISABLE_JWT_VALIDATION) {
+    // Hyperspace Simulator bypass — only active when explicitly enabled in .env.
+    // Log every bypassed request so it's auditable.
+    logger.warn(
+      { path: req.path, ip: req.ip },
+      'JWT validation bypassed — EPIC_DISABLE_JWT_VALIDATION=true (simulator mode)',
+    );
+    next();
+    return;
+  }
   _validateAsync(req, res, next).catch(err => {
-    // Unexpected internal error — surface as 500, not 401
     logger.error({ err }, 'Epic JWT validator threw unexpectedly');
     res.status(500).json({ error: 'internal_error' });
   });

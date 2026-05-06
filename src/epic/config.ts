@@ -15,6 +15,9 @@ const epicEnvSchema = z.object({
   // Test-only JWKS override — resolved at request time when NODE_ENV=test.
   // Production code path NEVER uses this variable.
   EPIC_TEST_JWKS_URL: z.string().url().optional(),
+  // Simulator bypass — set to "true" ONLY for Hyperspace Simulator testing.
+  // Must be "false" or absent in production. Never set this on a live customer install.
+  EPIC_DISABLE_JWT_VALIDATION: z.string().transform(v => v === 'true').default('false'),
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
 });
 
