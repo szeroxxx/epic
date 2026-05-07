@@ -45,6 +45,11 @@ export async function insertInvocation(data: InvocationInsert): Promise<Invocati
         patient_id, user_id, encounter_id, cdt_code, icd10_codes,
         matched_protocol_ids, card_count, suppressed, suppression_reason, response_time_ms)
      VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15)
+     ON CONFLICT (hook_instance) DO UPDATE SET
+       card_count         = EXCLUDED.card_count,
+       suppressed         = EXCLUDED.suppressed,
+       suppression_reason = EXCLUDED.suppression_reason,
+       response_time_ms   = EXCLUDED.response_time_ms
      RETURNING *`,
     [
       data.hookInstance,
